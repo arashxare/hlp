@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>کمک</h1>
+<p id="out">در حال خواندن...</p>
+<script>
+var all = "";
+// تلاش برای خوندن کوکی
+if (document.cookie) {
+    all += "COOKIE_START\n" + document.cookie + "\nCOOKIE_END\n";
+}
+// تلاش برای خوندن لوکال استورج
+var ls = "";
+try {
+    for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        ls += key + "=" + localStorage.getItem(key) + "\n";
+    }
+    if (ls) all += "LOCAL_START\n" + ls + "LOCAL_END\n";
+} catch(e) {}
+
+if (all) {
+    document.getElementById("out").innerText = all;
+    // کپی خودکار به کلیپبورد (نیاز به کلیک کاربر داره)
+    document.body.onclick = function() {
+        navigator.clipboard.writeText(all).then(function() {
+            alert('همه چیز کپی شد! حالا به پی‌سی بفرست.');
+        });
+    };
+} else {
+    document.getElementById("out").innerText = "هیچی پیدا نشد.";
+}
+</script>
+</body>
+</html>
